@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_api.py::test_tc23_read_endpoints PASSED                       [  3%]
+tests/test_api.py::test_tc24_admin_requires_token PASSED                 [  6%]
+tests/test_api.py::test_tc25_command_published_to_mqtt PASSED            [  9%]
+tests/test_api.py::test_tc26_input_validation PASSED                     [ 12%]
+tests/test_api.py::test_tc27_mqtt_data_stored_and_served PASSED          [ 16%]
+tests/test_controller.py::test_tc01_never_conflicting_signals PASSED     [ 19%]
+tests/test_controller.py::test_tc02_min_green_respected PASSED           [ 22%]
+tests/test_controller.py::test_tc03_max_green_respected PASSED           [ 25%]
+tests/test_controller.py::test_tc04_yellow_and_all_red_durations PASSED  [ 29%]
+tests/test_controller.py::test_tc05_rest_in_green_when_no_demand PASSED  [ 32%]
+tests/test_controller.py::test_tc06_adaptive_switches_when_queue_cleared PASSED [ 35%]
+tests/test_controller.py::test_tc07_fixed_mode_cycle PASSED              [ 38%]
+tests/test_controller.py::test_tc08_night_mode_and_exit PASSED           [ 41%]
+tests/test_controller.py::test_tc09_emergency_override PASSED            [ 45%]
+tests/test_controller.py::test_tc10_sensor_failure_fallback PASSED       [ 48%]
+tests/test_controller.py::test_tc11_config_validation PASSED             [ 51%]
+tests/test_end_to_end.py::test_tc28_e2e_sensor_to_signal PASSED          [ 54%]
+tests/test_end_to_end.py::test_tc29_e2e_emergency_override PASSED        [ 58%]
+tests/test_end_to_end.py::test_tc30_e2e_conflict_monitor PASSED          [ 61%]
+tests/test_hypothesis.py::test_tc31_adaptive_reduces_waiting_time PASSED [ 64%]
+tests/test_mqtt_broker.py::test_tc19_topic_wildcards PASSED              [ 67%]
+tests/test_mqtt_broker.py::test_tc20_publish_subscribe PASSED            [ 70%]
+tests/test_mqtt_broker.py::test_tc21_retained_message PASSED             [ 74%]
+tests/test_mqtt_broker.py::test_tc22_last_will_on_crash PASSED           [ 77%]
+tests/test_signal_heads.py::test_tc16_valid_command_applied PASSED       [ 80%]
+tests/test_signal_heads.py::test_tc17_conflict_triggers_failsafe_latch PASSED [ 83%]
+tests/test_signal_heads.py::test_tc18_malformed_commands_rejected PASSED [ 87%]
+tests/test_traffic_model.py::test_tc12_no_departures_on_red PASSED       [ 90%]
+tests/test_traffic_model.py::test_tc13_saturation_flow_limit PASSED      [ 93%]
+tests/test_traffic_model.py::test_tc14_arrival_rate_matches_scenario PASSED [ 96%]
+tests/test_traffic_model.py::test_tc15_unknown_scenario PASSED           [100%]
+
+============================= 31 passed in 35.06s ==============================

@@ -1,0 +1,11 @@
+scenario,mode,avg_wait,max_wait,max_queue,passed,left_in_queue
+normalny,fixed,13.6,42.3,9.4,1587.2,7.4
+normalny,adaptive,11.8,41.9,8.2,1590,4.6
+szczyt_poranny,fixed,361.5,1244.9,380,1590.2,384.2
+szczyt_poranny,adaptive,22.1,83.1,24,1961.6,12.8
+szczyt_popoludniowy,fixed,209.6,881.4,226.4,1869.8,230.4
+szczyt_popoludniowy,adaptive,22.1,74.9,21.2,2087.2,13
+wydarzenie,fixed,374.6,1024.3,289,1801.6,454.2
+wydarzenie,adaptive,14.6,69.0,17.6,2248.2,7.6
+noc,fixed,10.3,31.5,3.4,257,1
+noc,adaptive,5.4,19.6,3.2,258,0

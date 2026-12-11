@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Traffic IIoT – panel administratora</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 24%22%3E%3Crect width=%2210%22 height=%2224%22 rx=%223%22 fill=%22%23222%22/%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223%22 fill=%22%23ff4d4f%22/%3E%3Ccircle cx=%225%22 cy=%2212%22 r=%223%22 fill=%22%23f5c518%22/%3E%3Ccircle cx=%225%22 cy=%2219%22 r=%223%22 fill=%22%232ecc71%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Smart Traffic IIoT</h1>
+      <p>Skrzyżowanie 1 · panel administratora</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div id="devices" class="devices"></div>
+    <span id="conn" class="pill bad">rozłączono</span>
+    <button id="loginBtn" class="ghost">Zaloguj</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <section class="card map-card">
+    <div class="card-head">
+      <h2>Skrzyżowanie na żywo</h2>
+      <span id="scenarioLabel" class="muted"></span>
+    </div>
+    <svg id="map" viewBox="0 0 500 500" aria-label="Widok skrzyżowania"></svg>
+    <div class="legend-row" id="queueSummary"></div>
+  </section>
+
+  <section class="side">
+    <div class="card">
+      <div class="card-head"><h2>Status sterownika</h2><span id="stageBadge" class="pill"></span></div>
+      <div class="kv">
+        <div><label>Tryb</label><b id="mode">–</b></div>
+        <div><label>Zielone ma faza</label><b id="phase">–</b></div>
+        <div><label>Czas w etapie</label><b id="tstage">–</b></div>
+        <div><label>Przełączeń faz</label><b id="switches">–</b></div>
+      </div>
+      <div class="reason"><label>Ostatnia decyzja</label><span id="reason">–</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Sterowanie</h2><span class="muted small">wymaga logowania</span></div>
+      <label class="lbl">Tryb pracy</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="adaptive">Adaptacyjny</button>
+        <button data-mode="fixed">Stały cykl</button>
+        <button data-mode="night">Nocny</button>
+      </div>
+      <label class="lbl">Pojazd uprzywilejowany (priorytet 20 s)</label>
+      <div class="row">
+        <button class="warn" data-override="NS">🚑 Oś Północ–Południe</button>
+        <button class="warn" data-override="EW">🚑 Oś Wschód–Zachód</button>
+      </div>
+      <button class="ghost full" id="cancelOverride">Anuluj priorytet</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Symulacja i testy</h2></div>
+      <label class="lbl">Scenariusz ruchu</label>
+      <select id="scenario"></select>
+      <div class="row">
+        <button class="ghost" id="faultBtn">Awaria czujników: WYŁ</button>
+        <button class="ghost" id="conflictBtn">Test monitora konfliktów</button>
+      </div>
+      <button class="danger full hidden" id="resetBtn">Reset alarmu sygnalizatorów</button>
+    </div>
+  </section>
+
+  <section class="card chart-card">
+    <div class="card-head">
+      <h2>Długość kolejek – ostatnie 5 minut</h2>
+      <div class="chart-legend" id="chartLegend"></div>
+    </div>
+    <canvas id="chart" height="220"></canvas>
+  </section>
+
+  <section class="card stats-card">
+    <div class="card-head"><h2>Statystyki ruchu</h2></div>
+    <div class="tiles">
+      <div class="tile"><label>Przejechało aut</label><b id="passed">–</b></div>
+      <div class="tile"><label>Śr. czas oczekiwania</label><b id="avgWait">–</b></div>
+      <div class="tile"><label>Maks. czas oczekiwania</label><b id="maxWait">–</b></div>
+      <div class="tile"><label>Aut w kolejkach</label><b id="totalQueue">–</b></div>
+    </div>
+    <h3>Konfiguracja sterownika</h3>
+    <form id="cfgForm" class="cfg">
+      <label>Min. zielone [s]<input type="number" name="min_green" step="1" min="3" max="60"></label>
+      <label>Maks. zielone [s]<input type="number" name="max_green" step="1" min="5" max="180"></label>
+      <label>Zielone (stały cykl) [s]<input type="number" name="fixed_green" step="1" min="5" max="120"></label>
+      <label>Żółte [s]<input type="number" name="yellow" step="1" min="3" max="5"></label>
+      <label>Wszystkie czerwone [s]<input type="number" name="all_red" step="1" min="1" max="5"></label>
+      <label>Próg kolejki (luka)<input type="number" name="gap_threshold" step="1" min="0" max="10"></label>
+      <button type="submit" class="primary full">Zapisz konfigurację</button>
+    </form>
+  </section>
+
+  <section class="card events-card">
+    <div class="card-head"><h2>Dziennik zdarzeń</h2><a href="/docs" target="_blank" class="muted small">REST API (Swagger) ↗</a></div>
+    <ul id="events"></ul>
+  </section>
+</main>
+
+<div id="loginModal" class="modal hidden">
+  <form class="modal-box" id="loginForm">
+    <h2>Logowanie administratora</h2>
+    <p class="muted">Domyślne hasło: <code>admin</code> (zmienna środowiskowa ADMIN_TOKEN)</p>
+    <input type="password" id="tokenInput" placeholder="Hasło administratora" autocomplete="current-password">
+    <p id="loginErr" class="err"></p>
+    <div class="row">
+      <button type="button" class="ghost" id="loginCancel">Anuluj</button>
+      <button type="submit" class="primary">Zaloguj</button>
+    </div>
+  </form>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
